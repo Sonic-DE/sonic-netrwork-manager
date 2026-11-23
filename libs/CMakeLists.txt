@@ -66,7 +66,9 @@ PRIVATE
     QCoro::DBus
 )
 
-target_link_libraries(plasmanm_internal PUBLIC KF6::ModemManagerQt)
+if(WITH_MODEMMANAGER_SUPPORT)
+    target_link_libraries(plasmanm_internal PUBLIC KF6::ModemManagerQt)
+endif()
 
 ecm_add_qml_module(plasmanm_internal URI org.kde.plasma.networkmanagement GENERATE_PLUGIN_SOURCE DEPENDENCIES "org.kde.networkmanager")
 
@@ -81,4 +83,6 @@ ecm_finalize_qml_module(plasmanm_internal)
 install(TARGETS plasmanm_internal ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
 add_subdirectory(editor)
-add_subdirectory(cellular)
+if(WITH_MODEMMANAGER_SUPPORT)
+    add_subdirectory(cellular)
+endif()

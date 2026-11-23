@@ -11,7 +11,9 @@
 #include <QObject>
 
 #include "bluetoothmonitor.h"
+#if WITH_MODEMMANAGER_SUPPORT
 #include "modemmonitor.h"
+#endif
 
 class Q_DECL_EXPORT Monitor : public QObject
 {
@@ -28,7 +30,9 @@ public Q_SLOTS:
 
 private:
     BluetoothMonitor *const m_bluetoothMonitor;
+#if WITH_MODEMMANAGER_SUPPORT
     ModemMonitor *m_modemMonitor = nullptr;
+#endif
 };
 
 #endif // PLASMA_NM_MONITOR_H

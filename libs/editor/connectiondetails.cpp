@@ -34,11 +34,13 @@
 #include <KLocalizedString>
 #include <QHostAddress>
 
+#if WITH_MODEMMANAGER_SUPPORT
 #include <ModemManagerQt/Manager>
 #include <ModemManagerQt/Modem3Gpp>
 #include <ModemManagerQt/Modem>
 #include <ModemManagerQt/ModemCdma>
 #include <ModemManagerQt/ModemDevice>
+#endif
 
 namespace ConnectionDetails
 {
@@ -170,6 +172,7 @@ getConnectionDetails(const NetworkManager::Connection::Ptr &connection, const Ne
         if (!details.isEmpty()) {
             sections.append({i18n("Wi-Fi"), details});
         }
+#if WITH_MODEMMANAGER_SUPPORT
     } else if (type == NetworkManager::ConnectionSettings::Gsm || type == NetworkManager::ConnectionSettings::Cdma) {
         QList<QPair<QString, QString>> details;
         NetworkManager::ModemDevice::Ptr modemDevice = device.objectCast<NetworkManager::ModemDevice>();
@@ -201,6 +204,7 @@ getConnectionDetails(const NetworkManager::Connection::Ptr &connection, const Ne
         if (!details.isEmpty()) {
             sections.append({i18n("Mobile Broadband"), details});
         }
+#endif
     } else if (type == NetworkManager::ConnectionSettings::Vpn) {
         QList<QPair<QString, QString>> details;
         // Get VPN plugin type from VPN setting

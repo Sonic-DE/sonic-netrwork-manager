@@ -17,12 +17,16 @@
 #include <NetworkManagerQt/WirelessDevice>
 #include <NetworkManagerQt/WirelessSetting>
 
+#if WITH_MODEMMANAGER_SUPPORT
 #include <ModemManagerQt/Manager>
+#endif
 
 ConnectionIcon::ConnectionIcon(QObject *parent)
     : QObject(parent)
     , m_wirelessNetwork(nullptr)
+#if WITH_MODEMMANAGER_SUPPORT
     , m_modemNetwork(nullptr)
+#endif
 {
     connect(NetworkManager::notifier(), &NetworkManager::Notifier::primaryConnectionChanged, this, &ConnectionIcon::primaryConnectionChanged);
     connect(NetworkManager::notifier(), &NetworkManager::Notifier::activatingConnectionChanged, this, &ConnectionIcon::activatingConnectionChanged);
@@ -186,6 +190,7 @@ void ConnectionIcon::deviceRemoved(const QString &device)
     }
 }
 
+#if WITH_MODEMMANAGER_SUPPORT
 void ConnectionIcon::modemNetworkRemoved()
 {
     m_modemNetwork.clear();
@@ -201,6 +206,7 @@ void ConnectionIcon::modemSignalChanged(ModemManager::SignalQualityPair signalQu
         setIconForModem();
     }
 }
+#endif
 
 void ConnectionIcon::networkingEnabledChanged(bool enabled)
 {
@@ -285,10 +291,12 @@ void ConnectionIcon::setStates()
 void ConnectionIcon::setIcons()
 {
     m_signal = 0;
+#if WITH_MODEMMANAGER_SUPPORT
     if (m_modemNetwork) {
         disconnect(m_modemNetwork.data(), nullptr, this, nullptr);
         m_modemNetwork.clear();
     }
+#endif
     if (m_wirelessNetwork) {
         disconnect(m_wirelessNetwork.data(), nullptr, this, nullptr);
         m_wirelessNetwork.clear();
@@ -463,6 +471,7 @@ void ConnectionIcon::setModemIcon(const NetworkManager::Device::Ptr &device)
         return;
     }
 
+#if WITH_MODEMMANAGER_SUPPORT
     ModemManager::ModemDevice::Ptr modem = ModemManager::findModemDevice(device->udi());
     if (modem) {
         if (modem->hasInterface(ModemManager::ModemDevice::ModemInterface)) {
@@ -482,8 +491,13 @@ void ConnectionIcon::setModemIcon(const NetworkManager::Device::Ptr &device)
         setConnectionTooltipIcon(QStringLiteral("phone"));
         return;
     }
+#else
+    setConnectionIcon(QStringLiteral("network-mobile-0"));
+    setConnectionTooltipIcon(QStringLiteral("phone"));
+#endif
 }
 
+#if WITH_MODEMMANAGER_SUPPORT
 void ConnectionIcon::setIconForModem()
 {
     if (!m_signal) {
@@ -547,6 +561,7 @@ void ConnectionIcon::setIconForModem()
     setConnectionIcon(QString(result).arg(strength));
     setConnectionTooltipIcon(QStringLiteral("phone"));
 }
+#endif
 
 void ConnectionIcon::setWirelessIcon(const NetworkManager::Device::Ptr &device, const QString &ssid)
 {

@@ -73,8 +73,16 @@ find_package(KF6 ${KF6_MIN_VERSION} REQUIRED
     WindowSystem
     KCMUtils
     Svg
-    ModemManagerQt
 )
+
+# FreeBSD has no ModemManager, so mobile broadband support is Linux-only.
+if(CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
+    set(WITH_MODEMMANAGER_SUPPORT 0)
+else()
+    find_package(KF6ModemManagerQt ${KF6_MIN_VERSION} REQUIRED)
+    set(WITH_MODEMMANAGER_SUPPORT 1)
+endif()
+add_definitions(-DWITH_MODEMMANAGER_SUPPORT=${WITH_MODEMMANAGER_SUPPORT})
 
 find_package(Plasma ${PROJECT_DEP_VERSION} REQUIRED)
 
@@ -116,6 +124,16 @@ ecm_set_disabled_deprecation_versions(QT 5.15
 add_definitions(-DQT_NO_URL_CAST_FROM_STRING)
 
 remove_definitions(-DQT_NO_CAST_FROM_ASCII -DQT_NO_CAST_FROM_BYTEARRAY)
+
+if(CMAKE_SYSTEM_NAME MATCHES "FreeBSD")
+    enable_language(C)
+    add_subdirectory(bsd-libnm)
+endif()
+
+# The daemon runs on FreeBSD; its D-Bus side is also built for its tests elsewhere.
+if(CMAKE_SYSTEM_NAME MATCHES "FreeBSD" OR BUILD_TESTING)
+    add_subdirectory(bsd-daemon)
+endif()
 
 add_subdirectory(applet)
 add_subdirectory(kded)

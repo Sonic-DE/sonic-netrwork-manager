@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# SPDX-FileCopyrightText: 2026 SonicDE Contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# PROVIDE: sonic_network_daemon
+# REQUIRE: DAEMON dbus
+# BEFORE: LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="sonic_network_daemon"
+rcvar="sonic_network_daemon_enable"
+pidfile="/var/run/${name}.pid"
+procname="@SONIC_NETWORK_DAEMON@"
+command="/usr/sbin/daemon"
+command_args="-f -p ${pidfile} ${procname}"
+
+load_rc_config $name
+: ${sonic_network_daemon_enable:=NO}
+
+run_rc_command "$1"

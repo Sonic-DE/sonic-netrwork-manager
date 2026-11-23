@@ -10,7 +10,6 @@
 #ifndef PLASMA_NM_BLUETOOTH_MONITOR_H
 #define PLASMA_NM_BLUETOOTH_MONITOR_H
 #include "mobileconnectionwizard.h"
-#include <ModemManagerQt/Manager>
 
 #include <QObject>
 

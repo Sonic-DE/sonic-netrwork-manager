@@ -150,7 +150,6 @@ PUBLIC
     KF6::Completion
     KF6::NetworkManagerQt
     KF6::WidgetsAddons
-    KF6::ModemManagerQt
     Qt::Widgets
     Qt::Xml
 PRIVATE
@@ -163,6 +162,10 @@ PRIVATE
     OpenSSL::Crypto
     Qt6Keychain::Qt6Keychain
 )
+
+if(WITH_MODEMMANAGER_SUPPORT)
+    target_link_libraries(plasmanm_editor PUBLIC KF6::ModemManagerQt)
+endif()
 
 target_compile_definitions(plasmanm_editor PRIVATE BROADBANDPROVIDER_DATABASE=\"${BROADBANDPROVIDER_DATABASE}\")
 

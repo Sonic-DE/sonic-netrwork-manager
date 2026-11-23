@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 SonicDE Contributors
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<!-- Fixture for mobileproviderstest: the test's expectations come from this file, not from the
+     provider database installed on the build machine. -->
+<serviceproviders format="2.0">
+<country code="de">
+    <provider>
+        <name>AldiTalk/MedionMobile</name>
+        <gsm>
+            <network-id mcc="262" mnc="77"/>
+            <network-id mcc="262" mnc="03"/>
+            <apn value="internet.eplus.de"/>
+        </gsm>
+    </provider>
+    <provider>
+        <name>Bild Mobil</name>
+        <gsm>
+            <network-id mcc="262" mnc="02"/>
+            <apn value="web.vodafone.de"/>
+        </gsm>
+    </provider>
+    <provider>
+        <name>blau.de</name>
+        <gsm>
+            <network-id mcc="262" mnc="77"/>
+            <network-id mcc="262" mnc="03"/>
+            <apn value="internet.eplus.de"/>
+        </gsm>
+    </provider>
+    <provider>
+        <name>E-Plus</name>
+        <gsm>
+            <network-id mcc="262" mnc="77"/>
+            <network-id mcc="262" mnc="03"/>
+            <apn value="internet.eplus.de"/>
+        </gsm>
+    </provider>
+    <provider>
+        <name>simyo Internet</name>
+        <gsm>
+            <network-id mcc="262" mnc="77"/>
+            <network-id mcc="262" mnc="03"/>
+            <apn value="internet.eplus.de"/>
+        </gsm>
+    </provider>
+    <provider>
+        <name>Vodafone</name>
+        <gsm>
+            <network-id mcc="262" mnc="02"/>
+            <apn value="web.vodafone.de">
+                <name>Vodafone Internet</name>
+            </apn>
+            <apn value="event.vodafone.de">
+                <usage type="mms"/>
+            </apn>
+        </gsm>
+    </provider>
+    <provider>
+        <name>1&amp;1</name>
+        <gsm>
+            <network-id mcc="262" mnc="02"/>
+            <apn value="web.vodafone.de"/>
+        </gsm>
+    </provider>
+</country>
+<country code="cz">
+    <provider>
+        <name>Vodafone</name>
+        <gsm>
+            <network-id mcc="230" mnc="03"/>
+            <apn value="internet"/>
+        </gsm>
+    </provider>
+</country>
+</serviceproviders>

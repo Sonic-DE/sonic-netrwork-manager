@@ -16,7 +16,9 @@
 
 #include <qqmlregistration.h>
 
+#if WITH_MODEMMANAGER_SUPPORT
 #include <ModemManagerQt/GenericTypes>
+#endif
 #include <NetworkManagerQt/Connection>
 #include <NetworkManagerQt/ConnectionSettings>
 #include <NetworkManagerQt/Settings>
@@ -134,7 +136,9 @@ private Q_SLOTS:
     void secretAgentError(const QString &connectionPath, const QString &message);
     void primaryConnectionTypeChanged(NetworkManager::ConnectionSettings::ConnectionType type);
     void wirelessEnabledChanged(bool wirelessEnabled);
+#if WITH_MODEMMANAGER_SUPPORT
     void unlockRequiredChanged(MMModemLock modemLock);
+#endif
 
 Q_SIGNALS:
     void connectionActivationFailed(const QString &connectionPath, const QString &message);

@@ -17,16 +17,22 @@ target_sources(kded_networkmanagement PRIVATE
     passworddialog.h
     secretagent.h
     service.h
-    modemmonitor.cpp
-    modemmonitor.h
-    pindialog.cpp
-    pindialog.h
 )
 
 ki18n_wrap_ui(kded_networkmanagement
     passworddialog.ui
-    pinwidget.ui
 )
+
+if(WITH_MODEMMANAGER_SUPPORT)
+    target_sources(kded_networkmanagement PRIVATE
+        modemmonitor.cpp
+        modemmonitor.h
+        pindialog.cpp
+        pindialog.h
+    )
+    ki18n_wrap_ui(kded_networkmanagement pinwidget.ui)
+    target_link_libraries(kded_networkmanagement KF6::ModemManagerQt)
+endif()
 
 ecm_qt_declare_logging_category(kded_networkmanagement HEADER plasma_nm_kded.h IDENTIFIER PLASMA_NM_KDED_LOG CATEGORY_NAME org.kde.plasma.nm.kded DESCRIPTION "Plasma NM (kded)" EXPORT PLASMANM)
 
@@ -44,7 +50,6 @@ target_link_libraries(kded_networkmanagement
     KF6::Solid
     KF6::WindowSystem
     KF6::KIOGui
-    KF6::ModemManagerQt
     Qt6Keychain::Qt6Keychain
 )
 
